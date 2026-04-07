@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D World Explorer</title>
+  <meta name="description" content="An immersive 3D world you can walk around in, featuring first-person controls, dynamic lighting, and a rich environment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">WORLD EXPLORER</div>
+      <div class="loader-bar-container">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <div class="loader-text" id="loader-text">Initializing world...</div>
+    </div>
+  </div>
+
+  <!-- Crosshair -->
+  <div id="crosshair">
+    <div class="ch-h"></div>
+    <div class="ch-v"></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="hud-coords">
+      <span class="hud-label">POS</span>
+      <span id="pos-x">0</span>
+      <span class="hud-sep">,</span>
+      <span id="pos-y">0</span>
+      <span class="hud-sep">,</span>
+      <span id="pos-z">0</span>
+    </div>
+    <div id="hud-time">
+      <span class="hud-label">TIME</span>
+      <span id="world-time">Dawn</span>
+    </div>
+    <div id="hud-speed">
+      <span class="hud-label">SPD</span>
+      <span id="speed-val">0</span>
+    </div>
+  </div>
+
+  <!-- Controls Hint -->
+  <div id="controls-hint">
+    <div class="hint-row"><kbd>W A S D</kbd> Move</div>
+    <div class="hint-row"><kbd>SPACE</kbd> Jump</div>
+    <div class="hint-row"><kbd>SHIFT</kbd> Sprint</div>
+    <div class="hint-row"><kbd>F</kbd> Flashlight</div>
+    <div class="hint-row"><kbd>N</kbd> Day/Night</div>
+    <div class="hint-row"><kbd>ESC</kbd> Release cursor</div>
+  </div>
+
+  <!-- Click to start overlay -->
+  <div id="start-overlay">
+    <div class="start-content">
+      <h1>WORLD EXPLORER</h1>
+      <p>An immersive 3D environment awaits</p>
+      <button id="start-btn">ENTER WORLD</button>
+      <div class="start-controls">
+        <div class="ctl"><span class="k">W A S D</span> Walk</div>
+        <div class="ctl"><span class="k">MOUSE</span> Look</div>
+        <div class="ctl"><span class="k">SPACE</span> Jump</div>
+        <div class="ctl"><span class="k">SHIFT</span> Sprint</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js canvas will be appended here -->
+  <canvas id="world-canvas"></canvas>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="world.js"></script>
+</body>
+</html>
